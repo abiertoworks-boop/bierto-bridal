@@ -12,7 +12,7 @@
   'use strict';
 
   /* ---- LINE の予約ページ。URL（https://lin.ee/… など）が決まったら、ここに入れるだけでよい ---- */
-  var LINE_URL = 'https://lin.ee/n0TwxITO';
+  var LINE_URL = 'https://lin.ee/ulkqFsA';
 
   var root = document.documentElement;
   var params = new URLSearchParams(location.search);
