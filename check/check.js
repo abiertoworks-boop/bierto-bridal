@@ -67,10 +67,10 @@
         '初対面・ランチ・ディナーなど、場面別に着ていく服がすぐ決められる。',
         '靴・バッグ・時計・髪型まで、鏡や写真で全身をチェックする習慣がある。'
       ] },
-    { key: 'skin', name: 'スキンケア', short: 'スキン\nケア', en: 'Skin care',
-      lead: '肌・髪・口元・においなど、清潔感のベース',
+    { key: 'skin', name: '清潔感', short: '清潔感', en: 'Cleanliness',
+      lead: '肌・髪・口元・においなど、見た目の土台',
       why: '清潔感は、肌・髪・口元・においなどの積み重ねで伝わります。毎日の習慣がそのまま表れる部分です。',
-      strong: '日々のケアが習慣になっています。表情や清潔感に表れる、積み重ねの強みです。',
+      strong: '日々のケアが習慣になっています。表情や雰囲気に表れる、積み重ねの強みです。',
       items: [
         '洗顔・保湿・日焼け止めなど、毎日のスキンケアを習慣にしている。',
         '髪・眉・ひげやムダ毛・爪・口元・においなどの身だしなみを、人に会う前に必ず確認している。',
@@ -97,7 +97,8 @@
     '「ここは大切にしたい」と思う、自分の価値観は何ですか？'
   ];
 
-  var AGES = [['30a', '30代前半'], ['30b', '30代後半'], ['40a', '40代前半'], ['40b', '40代後半']];
+  var AGE_MIN = 30, AGE_MAX = 49;
+  function validAge(v) { return /^\d{2}$/.test(v) && +v >= AGE_MIN && +v <= AGE_MAX; }
   var STATUSES = [['start', 'これから始める'], ['active', '活動中'], ['rest', '少しお休み中']];
   var STATUS_LABEL = { start: 'これから始める', active: '活動中', rest: '少しお休み中' };
 
@@ -212,7 +213,7 @@
       var s = JSON.parse(raw);
       var b = blank();
       if (!s || s.v !== 1) return;
-      b.age = typeof s.age === 'string' ? s.age : '';
+      b.age = (typeof s.age === 'string' && validAge(s.age)) ? s.age : '';
       b.status = typeof s.status === 'string' ? s.status : '';
       b.nick = typeof s.nick === 'string' ? s.nick.slice(0, 20) : '';
       var okArr = function (arr, n) { return Array.isArray(arr) && arr.length === n && arr.every(function (x) { return x === 0 || (x >= 1 && x <= 5 && x % 1 === 0); }); };
@@ -342,6 +343,19 @@
     fs.appendChild(h('div', { 'class': 'rate__ends', 'aria-hidden': 'true' }, [h('span', { text: SCALE[0] }), h('span', { text: SCALE[4] })]));
     return fs;
   }
+  function ageField(val) {
+    var fs = h('fieldset', { 'class': 'q q--select', 'data-q': 'age' });
+    fs.appendChild(h('legend', null, [h('span', { 'class': 'q__txt', text: '年齢' })]));
+    var sel = h('select', { name: 'age', 'aria-label': '年齢（30〜49歳）' });
+    sel.appendChild(h('option', { value: '', text: '選択してください' }));
+    for (var a = AGE_MIN; a <= AGE_MAX; a++) {
+      var o = h('option', { value: String(a), text: a + '歳' });
+      if (val === String(a)) o.selected = true;
+      sel.appendChild(o);
+    }
+    fs.appendChild(h('div', { 'class': 'sel' }, [sel]));
+    return fs;
+  }
   function chipField(name, legend, pairs, val) {
     var fs = h('fieldset', { 'class': 'q q--chips', 'data-q': name });
     fs.appendChild(h('legend', null, [h('span', { 'class': 'q__txt', text: legend })]));
@@ -382,7 +396,7 @@
     if (st.id === 'basics') {
       step.appendChild(stepHead('START', 'はじめに', '診断結果の見せ方に使います。お名前や連絡先は不要です。'));
       step.appendChild(guideBubble(gi));
-      step.appendChild(chipField('age', '年代', AGES, state.age));
+      step.appendChild(ageField(state.age));
       step.appendChild(chipField('status', '婚活の状況', STATUSES, state.status));
       var lb = h('label', { 'class': 'field' }, [
         h('span', { 'class': 'field__label' }, ['ニックネーム', h('small', { text: '（任意・結果の表示に使います）' })]),
@@ -430,12 +444,12 @@
   }
 
   function unanswered() {
-    return $$('.q', body).filter(function (fs) { return !fs.querySelector('input:checked') && !fs.classList.contains('q--traits'); });
+    return $$('.q', body).filter(function (fs) { var sel = fs.querySelector('select'); return !fs.querySelector('input:checked') && !(sel && sel.value) && !fs.classList.contains('q--traits'); });
   }
 
   form.addEventListener('change', function (e) {
     var t = e.target, n = t.name, mm;
-    if (t.type === 'radio') {
+    if (t.type === 'radio' || (t.tagName === 'SELECT' && n === 'age')) {
       if ((mm = /^m_(\d)$/.exec(n))) state.m[+mm[1]] = +t.value;
       else if ((mm = /^a_([a-z]+)_(\d)$/.exec(n))) state.a[mm[1]][+mm[2]] = +t.value;
       else if (n === 'age') state.age = t.value;
@@ -511,7 +525,7 @@
     var weak = r.axes.filter(function (x) { return x.score < STABLE; }).sort(function (a, b) { return a.score - b.score; });
     var top = r.axes.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 2);
     var ln = ['【婚活診断の結果】'];
-    ln.push((state.nick ? state.nick + '／' : '') + (AGES.filter(function (a) { return a[0] === state.age; })[0] || ['', ''])[1] + '／' + (STATUS_LABEL[state.status] || ''));
+    ln.push((state.nick ? state.nick + '／' : '') + (state.age ? state.age + '歳' : '') + '／' + (STATUS_LABEL[state.status] || ''));
     ln.push('恋愛力 ' + r.love + '点／意識度 ' + r.mind + '点／総合 ' + r.total + '点（Lv.' + (r.level + 1) + ' ' + LEVELS[r.level].name + '）');
     ln.push('立ち位置：' + QUADS[r.quad].name);
     ln.push(r.axes.map(function (x) { return flat(x.ax.name) + ' ' + x.score; }).join('／'));
@@ -615,7 +629,7 @@
         h('p', { 'class': 'sublabel', text: 'あなたのタイプ' }),
         h('h4', { text: QUADS[r.quad].name }),
         h('p', { text: QUADS[r.quad].text }),
-        h('p', { 'class': 'age-note', text: AGE_NOTE[state.age.slice(0, 2)] || '' })
+        h('p', { 'class': 'age-note', text: AGE_NOTE[+state.age < 40 ? '30' : '40'] || '' })
       ])
     ]));
     pb.appendChild(h('p', { 'class': 'ck-note', text: '※これは「意識度」と「恋愛力」というあなた自身の2つの得点を地図にしたものです。他の受診者や婚活市場全体との順位・偏差値ではありません。点線は安定ライン（60点）です。' }));
@@ -714,7 +728,7 @@
   /* ---------- 起動 ---------- */
   drawRadar($('#sampleRadar'), [
     { short: '所作', score: 78 }, { short: '話し方', score: 64 }, { short: 'デートの\n進め方', score: 52 },
-    { short: 'ファッ\nション', score: 70 }, { short: 'スキン\nケア', score: 42 }, { short: 'らしさ・\n強み', score: 74 }
+    { short: 'ファッ\nション', score: 70 }, { short: '清潔感', score: 42 }, { short: 'らしさ・\n強み', score: 74 }
   ]);
 
   load();

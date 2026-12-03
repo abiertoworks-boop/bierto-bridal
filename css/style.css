@@ -415,8 +415,8 @@ p.mega{white-space:nowrap;text-wrap:nowrap}
 .orbit__ring{position:absolute;border-radius:50%;inset:8%;box-shadow:inset 0 0 0 1px rgba(164,80,106,.22)}
 .orbit__ring--inner{inset:30%;box-shadow:inset 0 0 0 1px rgba(164,80,106,.14)}
 .orbit__ring--outer::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from var(--ang),transparent 0 72%,rgba(201,127,146,.9) 90%,transparent 100%);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(circle closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));animation:spinang 7s linear infinite}
-.orbit__center{position:absolute;inset:34%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6%}
-.orbit__center span{font-family:var(--f-head);font-weight:600;font-size:clamp(17px,1.6vw,22px);letter-spacing:.2em;color:var(--ink)}
+.orbit__center{position:absolute;inset:34%;display:flex;align-items:center;justify-content:center}
+.orbit__center span{font-family:var(--f-head);font-weight:600;font-size:clamp(17px,1.6vw,22px);letter-spacing:.2em;margin-right:-.2em;color:var(--ink)}
 .orbit__list{position:absolute;inset:0;animation:orbit 60s linear infinite}
 .orbit{container-type:inline-size}
 .orbit__list li{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(calc(var(--k)*60deg - 90deg)) translateX(42cqw)}
