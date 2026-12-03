@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婚活診断｜恋愛力・意識度・立ち位置がわかる｜アビエルトワークス ブライダル</title>
+<meta name="description" content="関西の30・40代へ。所作・話し方・デートの進め方・ファッション・スキンケア・らしさの6つの視点を数値とレーダーチャートで可視化する、約5分・登録不要の婚活診断。数値が低い項目の対策は、LINEの無料相談で。">
+<meta property="og:title" content="婚活診断｜いまの自分は何点？｜アビエルトワークス ブライダル">
+<meta property="og:description" content="30・40代の婚活のための無料診断。約5分・登録不要。数値が低い項目の対策は、LINEの無料相談で。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/hero-walk.jpg">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@300;400;500&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/eq-phrase.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="check.css">
+</head>
+<body>
+
+<!-- ============ ヘッダー（トップページと同じ） ============ -->
+<header class="site-header is-solid" id="siteHeader">
+  <a class="logo" href="../" aria-label="アビエルトワークス ブライダル トップへ">
+    <span class="logo__main">Abierto Works</span>
+    <span class="logo__sub">BRIDAL</span>
+  </a>
+  <nav class="gnav" aria-label="ページ内メニュー">
+    <a href="../">Top</a>
+    <a href="#diagnosis">Check</a>
+    <a href="#evidence">Data</a>
+    <a href="#method">About</a>
+  </nav>
+  <a class="btn btn--sm btn--line" href="https://lin.ee/ulkqFsA" target="_blank" rel="noopener">無料相談をLINEで</a>
+</header>
+
+<main class="ck" id="top-main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ck-hero" id="top">
+    <div class="wrap ck-hero__grid">
+      <div class="ck-hero__copy">
+        <p class="eyebrow">KONKATSU CHECK — 30・40代の婚活診断</p>
+        <h1 class="ck-h-display">婚活、いまの自分は<br>何点？</h1>
+        <p class="ck-hero__sub">数値と立ち位置が、5分でわかる。</p>
+        <p class="ck-lead">所作・話し方・デートの進め方・ファッション・スキンケア・らしさ。<br class="pc">6つの視点をレーダーチャートで見える化し、あなたの強みと、次に整えたいところを整理します。</p>
+        <ul class="facts">
+          <li><b>23</b><span>問</span></li>
+          <li><b>5</b><span>分ほど</span></li>
+          <li><b>0</b><span>円・登録不要</span></li>
+        </ul>
+        <div class="ck-hero__actions">
+          <a class="btn btn--lg" href="#diagnosis" id="startBtn">診断をはじめる</a>
+          <a class="btn ck-ghost" href="#about">わかることを見る</a>
+        </div>
+        <p class="ck-hero__note">自分で採点する診断です。回答はこの端末の中だけに保存され、自動では送信されません。</p>
+      </div>
+      <figure class="ck-hero__visual">
+        <div class="card-sample">
+          <p class="card-sample__tag">SAMPLE</p>
+          <div class="radar" id="sampleRadar"></div>
+        </div>
+        <figcaption>結果のイメージです（サンプル値）。外側ほど高得点、点線は「安定ライン」です。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== わかること ===== -->
+  <section class="ck-sec ck-sec--light" id="about">
+    <div class="wrap">
+      <p class="eyebrow">What you get — この診断でわかること</p>
+      <h2 class="ck-h1">点数だけで終わらない。<br>「次に何を整えるか」までわかる。</h2>
+      <ol class="gains">
+        <li>
+          <span class="gains__no">01</span>
+          <h3>恋愛力の数値</h3>
+          <p>6つの視点を100点満点で採点。レーダーチャートで、強みと凹みが一目でわかります。</p>
+        </li>
+        <li>
+          <span class="gains__no">02</span>
+          <h3>婚活への意識度</h3>
+          <p>ゴール設定・条件の整理・行動量など5項目から、いまの婚活への向き合い方を数値化します。</p>
+        </li>
+        <li>
+          <span class="gains__no">03</span>
+          <h3>婚活市場での立ち位置</h3>
+          <p>「意識度」と「恋愛力」の2軸マップと5段階のレベルで、いまの準備度を確認できます。</p>
+        </li>
+        <li>
+          <span class="gains__no">04</span>
+          <h3>あなたの強み・らしさ</h3>
+          <p>得点の高い視点と、あなたが選んだ言葉から、あなたらしさを整理します。</p>
+        </li>
+      </ol>
+      <ul class="axes-chips" aria-label="診断する6つの視点">
+        <li>所作</li><li>話し方</li><li>デートの進め方</li><li>ファッション</li><li>スキンケア</li><li>らしさ・強み</li>
+      </ul>
+      <p class="ck-note">※周りの人の評価は使いません。あなた自身の回答だけで完結します。数値が低かった項目の対策は、LINEの無料相談でお伝えします。</p>
+    </div>
+  </section>
+
+  <!-- ===== 診断（ウィザード） ===== -->
+  <section class="ck-sec" id="diagnosis">
+    <div class="wrap ck-narrow">
+      <p class="eyebrow">Diagnosis — 診断</p>
+      <h2 class="ck-h1" id="dxHead">正解はありません。<br>直感で選んでください。</h2>
+
+      <div class="wiz" id="wiz">
+        <div class="wiz__bar" aria-hidden="true">
+          <div class="wiz__meta"><span id="wizStep">STEP 1 / 9</span><span id="wizName">はじめに</span></div>
+          <div class="wiz__track"><i id="wizFill"></i></div>
+        </div>
+        <p class="sr-only" id="wizLive" aria-live="polite"></p>
+        <form id="wizForm" novalidate>
+          <div id="wizBody"></div>
+          <p class="msg" id="wizMsg" role="alert"></p>
+          <div class="wiz__nav">
+            <button class="btn ck-ghost" type="button" id="btnBack">戻る</button>
+            <button class="btn" type="submit" id="btnNext">次へ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section class="ck-sec ck-sec--light" id="result" hidden tabindex="-1">
+    <div class="wrap">
+      <p class="eyebrow">Result — 診断結果</p>
+      <h2 class="ck-h1" id="rsHead"></h2>
+      <p class="ck-lead" id="rsLead"></p>
+
+      <!-- 3つの数値 -->
+      <div class="stats" id="stats"></div>
+
+      <!-- 恋愛力レーダー -->
+      <div class="card" id="cardRadar">
+        <div class="card__head">
+          <p class="card__en">LOVE SCORE</p>
+          <h3>恋愛力：6つの視点</h3>
+        </div>
+        <div class="radar radar--lg" id="radarMain"></div>
+        <ul class="radar-key" aria-hidden="true">
+          <li><i class="k-line"></i>あなたの得点（100点満点）</li>
+          <li><i class="k-dash"></i>安定ライン（60点）</li>
+        </ul>
+        <ul class="bars" id="axisBars"></ul>
+      </div>
+
+      <!-- 意識度 -->
+      <div class="card" id="cardMind">
+        <div class="card__head">
+          <p class="card__en">MINDSET</p>
+          <h3>婚活への意識度</h3>
+        </div>
+        <div id="mindBody"></div>
+      </div>
+
+      <!-- 立ち位置 -->
+      <div class="card" id="cardPos">
+        <div class="card__head">
+          <p class="card__en">POSITION</p>
+          <h3>婚活市場での立ち位置（準備度）</h3>
+        </div>
+        <div id="posBody"></div>
+      </div>
+
+      <!-- 強み・らしさ -->
+      <div class="card" id="cardSelf">
+        <div class="card__head">
+          <p class="card__en">YOUR STRENGTHS</p>
+          <h3>あなたの強み・らしさ</h3>
+        </div>
+        <div id="selfBody"></div>
+      </div>
+
+      <!-- 伸びしろ → 無料相談 -->
+      <div class="card card--accent" id="cardGap">
+        <div class="card__head">
+          <p class="card__en">NEXT STEP</p>
+          <h3 id="gapHead">整えたいところ</h3>
+        </div>
+        <div id="gapBody"></div>
+      </div>
+
+      <!-- LINE CTA -->
+      <div class="ck-cta" id="cta">
+        <img class="ck-cta__face" src="images/guide/cheer.png" alt="" width="240" height="240">
+        <div class="ck-cta__body">
+          <p class="ck-cta__k">数値が低くても、大丈夫です</p>
+          <p class="ck-cta__t" id="ctaText">低かった項目の<b>具体的な対策</b>は、LINE公式アカウントの<b>無料相談</b>でお伝えします。</p>
+          <ul class="ck-cta__list">
+            <li>点数の低い項目の対策（所作・話し方・デートの進め方・ファッション・スキンケア）</li>
+            <li>あなたの強み・らしさの活かし方</li>
+          </ul>
+          <div class="ck-cta__btns">
+            <a class="btn btn--line btn--lg" id="lineBtn" href="https://lin.ee/ulkqFsA" target="_blank" rel="noopener">結果をコピーして、LINEで無料相談</a>
+          </div>
+          <p class="ck-cta__hint">ボタンを押すと診断結果のテキストをコピーし、LINEを開きます。<br>トーク画面に貼り付けて送信してください。<b>送信するまで、結果は誰にも届きません。</b></p>
+          <div class="ck-cta__sub">
+            <button class="btn btn--ghost btn--sm" type="button" id="copyBtn">結果のテキストだけコピー</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="printBtn">結果を印刷・PDF保存</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="resetBtn">もう一度診断する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 参考データ（公的統計・IBJ）。診断の前後どちらでも見える位置 ===== -->
+  <section class="ck-sec ck-sec--light" id="evidence">
+    <div class="wrap">
+      <p class="eyebrow">Evidence — 参考データ</p>
+      <h2 class="ck-h1">診断の背景にある、<br>公的データと婚活会員データ。</h2>
+      <p class="ck-lead">婚活を取り巻く状況を、総務省統計局・国立社会保障・人口問題研究所（IPSS）と、結婚相談所最大手IBJの公開データで確認します。<b>これらは背景情報であり、診断の点数や「安定ライン」を導いたものではありません。</b></p>
+
+      <div class="ev-grid">
+        <article class="ev">
+          <p class="ev__src">総務省統計局｜令和2年（2020年）国勢調査</p>
+          <h3>30・40代の未婚の割合</h3>
+          <table class="ev-table">
+            <caption class="sr-only">年齢（5歳階級）別の未婚の割合</caption>
+            <thead><tr><th scope="col">年齢</th><th scope="col">男性</th><th scope="col">女性</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">30〜34歳</th><td>51.8%</td><td>38.5%</td></tr>
+              <tr><th scope="row">35〜39歳</th><td>38.5%</td><td>26.2%</td></tr>
+              <tr><th scope="row">40〜44歳</th><td>32.2%</td><td>21.3%</td></tr>
+            </tbody>
+          </table>
+          <p class="ev__text">30代前半の男性の約半数、女性の約4割が未婚です。40代前半でも、男性の約3割、女性の約2割が未婚です。</p>
+          <p class="ev__cite">出典：<a href="https://www.stat.go.jp/data/kokusei/2020/kekka/pdf/outline_01.pdf" target="_blank" rel="noopener">令和２年国勢調査 人口等基本集計結果 結果の概要</a> 表Ⅲ－２（不詳補完値）。</p>
+        </article>
+
+        <article class="ev">
+          <p class="ev__src">IPSS 第16回出生動向基本調査（2021年実施）</p>
+          <h3>結婚の意向と、独身でいる理由</h3>
+          <ul class="ev__list">
+            <li><b>いずれ結婚するつもり</b>（18〜34歳の未婚者）<span>男性 81.4%・女性 84.3%（前回2015年：男性 85.7%・女性 89.3%）</span></li>
+            <li><b>独身でいる理由の1位</b>（25〜34歳の未婚者）<span>「適当な相手にめぐりあわない」男性 43.3%・女性 48.1%</span></li>
+            <li><b>「異性とうまくつき合えないから」</b><span>選択率は2005年（第13回）調査以降、上昇</span></li>
+          </ul>
+          <p class="ev__cite">出典：国立社会保障・人口問題研究所「第16回出生動向基本調査 結果の概要」（2022年）。本ページは、<a href="https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/5a310876-d01c-4f68-befb-841026bec796/41b83710/20240906_councils_lifedesign-wg_04.pdf" target="_blank" rel="noopener">こども家庭庁の資料「結婚に関する現状と課題について」</a>（2024年9月）の引用部分を確認しました。調査対象は18〜34歳・25〜34歳で、30・40代全体の数値ではありません。</p>
+        </article>
+
+        <article class="ev">
+          <p class="ev__src">IBJ｜成婚白書（結婚相談所の会員データ）</p>
+          <h3>成婚した人は、お見合いの数が多い</h3>
+          <ul class="ev__list">
+            <li><b>お見合い数（2024年・中央値）</b><span>成婚者は退会者（成婚せず退会）に比べ、男性で約4倍・女性で約2.5倍</span></li>
+            <li><b>成婚した女性（2025年）</b><span>成婚しなかった女性より、申込数が約2.0倍（26件 vs 13件）、お見合い数が約2.2倍（11回 vs 5回）</span></li>
+            <li><b>初婚の成婚者（2024年・中央値）</b><span>年齢 女性34歳・男性36歳／在籍 約9か月／交際 約4か月</span></li>
+          </ul>
+          <p class="ev__cite">出典：<a href="https://www.ibjapan.jp/information/wp-content/uploads/2025/04/2024IBJseikon_hakusyo.pdf" target="_blank" rel="noopener">IBJ成婚白書2024（PDF）</a> p.15・16、<a href="https://www.ibjapan.jp/mirai-lab/seikon-hakusho/760/" target="_blank" rel="noopener">IBJ結婚みらい研究所（2026年6月18日公開）</a>。</p>
+        </article>
+      </div>
+
+      <div class="ev-note">
+        <h3>このデータの読み方（必ずお読みください）</h3>
+        <ul class="plain">
+          <li><b>IBJのデータは、同社の結婚相談所の会員の集計です。</b>IBJ自身が白書の中で「一般の婚活者や結婚カップルの傾向を示すものではありません」と注記しています。成婚した人と、成婚せず退会した人の比較であり、「動けば成婚する」という因果を示すものではありません。</li>
+          <li><b>所作・話し方・ファッション・スキンケアの各項目と成婚の関係を直接示す公的統計は、私たちが確認できた範囲ではありませんでした。</b>この診断の設問は、婚活支援の現場でよく扱われる論点をもとにした自己チェックです。</li>
+          <li><b>診断の点数・60点の安定ライン・5段階のレベルは、上記データから導いた基準ではありません。</b>意識度の項目（ゴール設定・条件の整理・行動量など）は、データが示す論点（出会いの機会・行動量・活動期間）に関連づけて設けています。</li>
+          <li>数値は2026年12月3日に、上記の出典で確認しました。更新された場合は、出典の最新版をご確認ください。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 点数の出し方・注意 ===== -->
+  <section class="ck-sec" id="method">
+    <div class="wrap ck-narrow">
+      <p class="eyebrow">About — この診断について</p>
+      <h2 class="ck-h2">点数の出し方と、見るときの注意</h2>
+      <details class="fold">
+        <summary>点数の出し方</summary>
+        <div class="fold__in">
+          <p>各質問を5段階（1：あてはまらない〜5：あてはまる）で答えます。</p>
+          <ul class="plain">
+            <li><b>視点ごとの点数</b>：3問の平均を100点満点に換算します（計算式：(平均 − 1) ÷ 4 × 100、四捨五入）。</li>
+            <li><b>恋愛力</b>：6つの視点の点数の平均です。</li>
+            <li><b>意識度</b>：5問の平均を、同じ式で100点満点に換算します。</li>
+            <li><b>総合</b>：恋愛力と意識度の平均です。5つのレベルは総合点で決まります（〜29：Lv.1／30〜49：Lv.2／50〜64：Lv.3／65〜79：Lv.4／80〜：Lv.5）。</li>
+            <li><b>安定ライン60点</b>：この診断で見やすくするために設けた目安です。統計的な基準ではありません。</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>見るときの注意（必ずお読みください）</summary>
+        <div class="fold__in">
+          <ul class="plain">
+            <li>この診断は<b>自己採点</b>です。他の受診者や婚活市場全体のデータと比べた順位・偏差値・成婚の確率を示すものではありません。「立ち位置」は、あなた自身の2つの得点の位置を地図にしたものです。</li>
+            <li>自己採点は、実際の印象より高めにも低めにも出ることがあります。数値が気になるときは、LINEの無料相談で一緒に確認できます。</li>
+            <li>公的統計・IBJのデータは、<a href="#evidence">「参考データ」</a>に出典つきで掲載しています。診断の点数基準は、それらのデータから導いたものではありません。</li>
+            <li>医学的・心理学的な判定ではありません。スキンケアの項目も、肌の状態や治療の効果を判断するものではありません。</li>
+            <li>点数は、あなたの価値や人柄の優劣を決めるものではありません。整えられる行動の目安として使ってください。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+
+  <!-- ===== 注意書き ===== -->
+  <section class="ck-disclaimer">
+    <div class="wrap">
+      <p>※この診断は、婚活の準備状況を自分で振り返るためのものです。結婚の成立・成果を保証または予測するものではありません。回答はお使いの端末（ブラウザ）の中だけに保存され、外部へ自動で送信されることはありません。LINEへ結果を送るかどうかは、ご自身で決められます。</p>
+      <a class="ck-back" href="../">← アビエルトワークス ブライダルのトップへ戻る</a>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <a class="logo logo--foot" href="../"><span class="logo__main">Abierto Works</span><span class="logo__sub">BRIDAL</span></a>
+    <div class="footer__info">
+      <p>アビエルトワークス（大阪府八尾市）</p>
+      <p>お問い合わせ　<a href="tel:09020476599">090-2047-6599</a></p>
+      <p><a href="https://www.abiertoworks.com/" target="_blank" rel="noopener">www.abiertoworks.com</a></p>
+    </div>
+    <nav class="footer__links" aria-label="規約">
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+    <p class="footer__copy">© 2026 Abierto Works</p>
+  </div>
+</footer>
+
+<script src="check.js"></script>
+</body>
+</html>
