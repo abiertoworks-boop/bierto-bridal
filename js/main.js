@@ -225,6 +225,24 @@
     nums.forEach(function (n) { cio.observe(n); });
   }
 
+  /* ---------- 漫画動画：大きな再生ボタンで再生。画面から完全に外れたら一時停止（音が流れ続けないように） ---------- */
+  $$('[data-story]').forEach(function (box) {
+    var v = box.querySelector('video');
+    var btn = box.querySelector('.story__play');
+    if (!v || !btn) return;
+    v.controls = false;   // 再生前は大きな再生ボタンだけを見せる（JSが動かない環境では、標準の操作バーのまま）
+    btn.addEventListener('click', function () {
+      box.classList.add('is-playing');
+      v.controls = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () { box.classList.remove('is-playing'); });
+    });
+    v.addEventListener('play', function () { box.classList.add('is-playing'); v.controls = true; });
+    v.addEventListener('ended', function () { box.classList.remove('is-playing'); try { v.currentTime = 0; } catch (e) {} });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { if (!en[0].isIntersecting && !v.paused) v.pause(); }, { threshold: 0 }).observe(box);
+    }
+  });
+
   /* ---------- FAQ：1つ開いたら、ほかは閉じる ---------- */
   $$('.qa').forEach(function (d) {
     d.addEventListener('toggle', function () {

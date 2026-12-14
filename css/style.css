@@ -777,3 +777,35 @@ p.mega{white-space:nowrap;text-wrap:nowrap}
 .rd__dot{fill:var(--rose-ink);stroke:#fffdfb;stroke-width:1.5}
 .rd__lab{font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)}
 @media (max-width:900px){ .check .h2{font-size:clamp(22px,6.6vw,28px)} }
+
+/* =========================================================
+   STORY（漫画動画）2026-12-15
+   ========================================================= */
+.story{background:radial-gradient(60% 50% at 50% 30%,rgba(236,210,166,.12),transparent 70%),var(--night-3);color:var(--on-dark)}
+.story .lead{color:var(--on-dark-2)}
+.story__player{position:relative;max-width:1040px;margin:0 auto;padding:2px;border-radius:26px;background:rgba(255,255,255,.04);box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.story__video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:#000}
+.story__play{
+  position:absolute;inset:2px;border:0;border-radius:24px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:linear-gradient(180deg,rgba(23,19,34,.05) 30%,rgba(23,19,34,.55));color:#fff;
+  transition:background .5s var(--ease-out);
+}
+.story__play:hover{background:linear-gradient(180deg,rgba(23,19,34,0) 30%,rgba(23,19,34,.4))}
+.story__btn{
+  display:grid;place-items:center;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(145deg,#e39aac,#b25b76);box-shadow:0 0 0 10px rgba(255,255,255,.14),0 20px 40px -12px rgba(0,0,0,.55);
+  transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);
+}
+.story__btn svg{width:42%;height:42%;margin-left:8%}
+.story__play:hover .story__btn{transform:scale(1.06);box-shadow:0 0 0 16px rgba(255,255,255,.12),0 24px 48px -12px rgba(0,0,0,.6)}
+.story__label{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-head);font-weight:600;font-size:clamp(17px,1.6vw,21px);letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.story__label small{font-family:var(--f-body);font-weight:400;font-size:12px;letter-spacing:.08em;opacity:.9}
+.story__player.is-playing .story__play{display:none}
+@media (max-width:900px){
+  .story__player{border-radius:18px}
+  .story__video,.story__play{border-radius:16px}
+  .story__btn{box-shadow:0 0 0 7px rgba(255,255,255,.14),0 14px 28px -10px rgba(0,0,0,.55)}
+}
+.story__play{background:radial-gradient(60% 70% at 50% 50%,rgba(23,19,34,.55),rgba(23,19,34,.25) 70%,rgba(23,19,34,.15))}
+.story__play:hover{background:radial-gradient(60% 70% at 50% 50%,rgba(23,19,34,.45),rgba(23,19,34,.15) 70%,rgba(23,19,34,.05))}
